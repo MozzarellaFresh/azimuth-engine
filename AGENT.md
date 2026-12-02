@@ -42,3 +42,23 @@ commercial title requires the user's own lawfully-obtained console dump.
 ## Output discipline
 Every stage ends with a machine-readable summary (JSON lines) appended to
 docs/PROGRESS.jsonl. Never fabricate hardware results — probe or omit.
+
+## STAGE 1 APPROVAL (2026-12-02, human-approved with conditions)
+
+Stage 1 docs are APPROVED. Stage 2+ is UNLOCKED subject to these binding
+conditions, folded into Stage 2 directives:
+
+- C1 (architecture amendment): add a sixth module boundary — a HOST-SERVICES
+  interface (Wine-analog role: thread, file I/O, memory, registry stand-ins).
+  A compat layer is API translation + OS services; the current map has only
+  the former. Update ARCHITECTURE.md §3 accordingly before Stage 2 code.
+- C2 (loader scope): SYNTHETIC BINARIES are the only confirmed input path.
+  Real console-dump parsing is OUT OF SCOPE (decryption ban + legal murk);
+  the "lawful dump" language in §3.1 is superseded by this condition.
+- C3 (naming): add disclaimer to FEASIBILITY.md §4 that "Azimuth" there is an
+  unrelated third-party tool; this project shares the name, not the codebase.
+- C4 (disk budget): ~2.0 GiB free is a hard constraint. Stage 2 must budget
+  disk per stage (vendored deps, build artifacts, test assets) and include a
+  cleanup gate. No casual installs; check `df -h` before any apt install.
+
+Commit the amended docs before writing any Stage 2 code.
